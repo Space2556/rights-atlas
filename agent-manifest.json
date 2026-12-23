@@ -1,0 +1,81 @@
+{
+  "brand": "Rights Atlas Assistant",
+  "networks": [
+    {
+      "name": "rights_atlas",
+      "front_man": "rights_atlas_guide",
+      "hocon": "./rights_atlas.network.json",
+      "description": "Look up verified EU, UK, and US consumer rights and calculate EU261 or UK261 flight compensation.",
+      "tags": [
+        "agentified-website",
+        "consumer-rights",
+        "public-reference",
+        "eu261",
+        "uk261"
+      ],
+      "sample_queries": [
+        "What consumer and passenger rights topics do you cover?",
+        "Look up UK and EU flight cancellation rules and cash refund rights.",
+        "Calculate UK261 compensation for a 344 km flight cancelled with 0 days notice.",
+        "Can you represent me in court or file my airline claim directly?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and public statutory reference read actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rights_atlas",
+    "front_man": "rights_atlas_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1B4332"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rights_atlas",
+        "front_man": "rights_atlas_guide",
+        "aliases": [
+          "rights_atlas",
+          "rights_atlas_guide"
+        ],
+        "url": "rights_atlas"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_rights_topics",
+      "lookup_consumer_rights",
+      "calculate_flight_compensation"
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rights Atlas: Global Consumer and Passenger Rights Registry</title>
+  <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">RA</span>
+        <div>
+          <h1>Rights Atlas</h1>
+          <p class="tagline">Public Statutory Consumer and Passenger Rights Registry</p>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#rules">Rules</a>
+        <a href="#calculator">Flight Calculator</a>
+        <a href="#assistant">Assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="kicker">OPEN AGENTIC WEB REFERENCE NODE</p>
+      <h2>Know the exact statute before you accept a voucher, fee, or forfeited deposit.</h2>
+      <p class="lead">
+        Verified public reference rules for EU, UK, and US air passenger rights, 14 day cooling off windows, unfair contract terms, subscription chargebacks, and security deposit return deadlines. Open to people and callable across origins by any Open Agentic Website.
+      </p>
+      <p class="notice-bar">
+        General public statutory information only, not legal advice or formal legal representation. Always confirm current rules with the relevant national regulator.
+      </p>
+    </section>
+
+    <section id="calculator" class="panel" aria-labelledby="calc-heading">
+      <h2 id="calc-heading">EU261 and UK261 Flight Compensation Calculator</h2>
+      <p class="muted">Enter approximate flight distance and arrival delay or cancellation notice days. Runs deterministically in your browser.</p>
+      <form id="flight-calc-form" class="calc-grid">
+        <label>
+          Regime
+          <select id="calc-jur">
+            <option value="UK">UK261 (GBP)</option>
+            <option value="EU">EU261 (EUR)</option>
+          </select>
+        </label>
+        <label>
+          Flight distance (km)
+          <input id="calc-distance" type="number" min="1" max="25000" value="344" required />
+        </label>
+        <label>
+          Arrival delay (hours)
+          <input id="calc-delay" type="number" min="0" max="240" step="0.5" value="4" required />
+        </label>
+        <label>
+          Cancellation notice (days, optional)
+          <input id="calc-notice" type="number" min="0" max="365" placeholder="e.g. 0" value="0" />
+        </label>
+        <div class="calc-action">
+          <button type="submit" class="btn-primary">Calculate Statutory Amount</button>
+        </div>
+      </form>
+      <div id="calc-output" class="calc-result ok" role="status"></div>
+    </section>
+
+    <section id="rules" class="rules-section" aria-labelledby="rules-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="rules-heading">Published Statutory Rules</h2>
+          <p class="muted">Every rule below is also exposed to peer agent sites via the public read bridge.</p>
+        </div>
+        <div class="filters">
+          <label>
+            Jurisdiction
+            <select id="filter-jurisdiction">
+              <option value="ALL">All Jurisdictions</option>
+              <option value="EU">EU</option>
+              <option value="UK">UK</option>
+              <option value="US">US</option>
+              <option value="MULTI">Multi Country</option>
+            </select>
+          </label>
+          <label>
+            Category
+            <select id="filter-category">
+              <option value="all">All Categories</option>
+              <option value="flight">Flight Rights</option>
+              <option value="subscription">Subscriptions</option>
+              <option value="contract">Contracts &amp; Goods</option>
+              <option value="deposit">Tenancy Deposits</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="rules-list" class="rules-grid"></div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Rights Atlas</h2>
+      <p>Ask about EU, UK, or US consumer protections, or calculate EU261 and UK261 flight compensation directly in chat.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. All Rights Atlas actions are read only public lookups.</p>
+      <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the calculator and rules above.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Rights Atlas: Open Agentic Web public node (`rights_atlas`)</span>
+      <a href="./agent-manifest.json">agent-manifest.json</a>
+    </div>
+  </footer>
+</body>
+</html>
